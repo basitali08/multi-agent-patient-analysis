@@ -1,0 +1,9 @@
+Patient: Robert K., 58 y/o male.
+
+Past history:
+- Diagnosed with stage II colorectal cancer in 2019. Underwent partial colectomy followed by 6 months of adjuvant chemotherapy (FOLFOX). Reported complete remission after treatment, with regular oncology follow-up until 2022, then lost to follow-up.
+- Type 2 diabetes mellitus since 2014, managed with metformin. Recent HbA1c not specified.
+- Hypertension, on lisinopril.
+
+Current visit:
+Presents today with 3 weeks of intermittent dull lower abdominal pain, new-onset fatigue, and unintended weight loss of about 5 kg over the last two months. Reports occasional blood in stool over the past 10 days. No fever. Bowel habits changed — more constipation than usual.
