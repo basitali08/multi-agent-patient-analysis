@@ -56,27 +56,38 @@ def main() -> None:
     print()
     print(THICK_RULE)
     print("  MULTI-AGENT PATIENT ANALYSIS SYSTEM")
-    print("  Clinical Decision-Support Pipeline")
+    print("  Clinical Decision-Support Pipeline with Supervisor Agents")
     print(f"  Model: {config.MODEL} | Endpoint: {config.BASE_URL}")
     print(THICK_RULE)
 
     # ── Patient Report ──────────────────────────────────────────────────────
     print()
-    print("  Patient Report")
+    print("  Patient Report (Original)")
     print(f"  {RULE}")
     print()
     for line in raw_report.splitlines():
         print(f"  {line}")
 
-    # ── Agent progress header ───────────────────────────────────────────────
+    # ── Pipeline header ─────────────────────────────────────────────────────
     print()
     print(THICK_RULE)
-    print("  AGENT PROCESSING")
+    print("  PIPELINE PROCESSING")
     print(f"  {RULE}")
     print()
 
-    # ── Streaming pipeline (prints agents live) ─────────────────────────────
+    # ── Streaming pipeline ──────────────────────────────────────────────────
     result = run_pipeline_streaming(raw_report)
+
+    # ── Supervisor Summary ──────────────────────────────────────────────────
+    print()
+    print(THICK_RULE)
+    print("  SUPERVISOR VALIDATION SUMMARY")
+    print(f"  {RULE}")
+    for name, status in result["supervisor_statuses"].items():
+        label = {"S1": "History Extraction", "S2": "Clinical Summary",
+                 "S3": "Differential Analysis", "S4": "Treatment Plan"}[name]
+        print(f"  {name} ({label}): [{status}]")
+    print(f"  PHI items removed: {result['phi_count']}")
 
     # ── Disclaimer footer ───────────────────────────────────────────────────
     print()
@@ -94,7 +105,7 @@ def main() -> None:
     if args.out:
         header = (
             f"RUN {result['run_id']} | model={config.MODEL} | "
-            f"urgent_guardrail={result['urgent']}\n\n"
+            f"urgent={result['urgent']} | phi_removed={result['phi_count']}\n\n"
         )
         body = header + "AGENT 4 PLAN:\n" + result["agent4"] + "\n"
         args.out.write_text(body, encoding="utf-8")
